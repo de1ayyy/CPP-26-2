@@ -3,7 +3,7 @@ using namespace std;
 
 int main() {
     int age;
-    cout << "나이를 입력해주세요.";
+    cout << "나이를 입력해줘.";
     cin >> age;
 
     if (age <=12)
