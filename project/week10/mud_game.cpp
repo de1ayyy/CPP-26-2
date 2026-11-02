@@ -10,11 +10,12 @@ bool checkXY(int user_x, int mapX, int user_y, int mapY);
 void displayMap(int map[][mapX], int user_x, int user_y);
 bool checkGoal(int map[][mapX], int user_x, int user_y);
 
-// 추가 기능 요구사항 1. 유저의 체력 체크하는 함수
+// 추가 기능 요구사항 4. 유저의 체력 체크하는 함수
 bool checkUserHP(int user_hp);
+// 추가 기능 요구사항 3. 유저의 체력 출력하는 함수
 void displayUserHP(int user_hp);
 
-// 추가 기능 요구사항 4. 무기/갑옷, 포션, 적을 만났을 때 메시지 출력 함수
+// 추가 기능 요구사항 5. 무기/갑옷, 포션, 적을 만났을 때 메시지 출력 함수
 void checkState(int map[][mapX], int user_x, int user_y);
 
 // 메인  함수
@@ -23,7 +24,7 @@ int main() {
 	int map[mapY][mapX] = 
 					{ {0, 1, 2, 0, 4},
 					{1, 0, 0, 2, 0},
-					{0, 0, 0, 2, 0},
+					{0, 0, 0, 0, 0},
 					{0, 2, 3, 0, 0},
 					{3, 0, 0, 0, 2} };
 
@@ -32,7 +33,7 @@ int main() {
 	int user_x = 0; // 가로 번호
 	int user_y = 0; // 세로 번호
 
-	// 추가 기능 요구사항 1. 유저는 체력 20을 가지고 게임 시작
+	// 추가 기능 요구사항 1. 유저는 체력 20을 가지고 게임 시작함
 	int user_hp = 20;
 
 	// 게임 시작 
@@ -40,9 +41,11 @@ int main() {
 
 		// 사용자의 입력을 저장할 변수
 		string user_input = "";
+		// 추가 기능 요구사항 5. 이번 입력으로 실제 이동했는지 표시함
 		bool moved = false;
 
-		displayUserHP(user_hp); // 추가 기능 요구사항 1. 유저의 체력 출력
+		// 추가 기능 요구사항 3. 명령어 입력받을 때마다 HP를 함께 출력함
+		displayUserHP(user_hp);
 		cout << "\t" << "명령어를 입력하세요 (상,하,좌,우,지도,종료): ";
 		cin >> user_input;
 
@@ -56,8 +59,8 @@ int main() {
 			}
 			else {
 				cout << "위로 한 칸 올라갑니다." << endl;
-				user_hp -= 1; // 추가 기능 요구사항 1. 이동할 때마다 체력 1 감소
-				moved = true;
+				user_hp -= 1; // 추가 기능 요구사항 2. 이동 성공 시 체력 1 감소함
+				moved = true; // 추가 기능 요구사항 5. 이동 성공 표시함
 				displayMap(map, user_x, user_y);
 			}
 		}
@@ -71,8 +74,8 @@ int main() {
 			}
 			else {
 				cout << "아래로 한 칸 내려갑니다." << endl;
-				user_hp -= 1; // 추가 기능 요구사항 1. 이동할 때마다 체력 1 감소
-				moved = true;
+				user_hp -= 1; // 추가 기능 요구사항 2. 이동 성공 시 체력 1 감소함
+				moved = true; // 추가 기능 요구사항 5. 이동 성공 표시함
 				displayMap(map, user_x, user_y);
 			}
 		}
@@ -87,8 +90,8 @@ int main() {
 			}
 			else {
 				cout << "왼쪽으로 이동합니다." << endl;
-				user_hp -= 1; // 추가 기능 요구사항 1. 이동할 때마다 체력 1 감소
-				moved = true;
+				user_hp -= 1; // 추가 기능 요구사항 2. 이동 성공 시 체력 1 감소함
+				moved = true; // 추가 기능 요구사항 5. 이동 성공 표시함
 				displayMap(map, user_x, user_y);
 			}
 		}
@@ -102,8 +105,8 @@ int main() {
 			}
 			else {
 				cout << "오른쪽으로 이동합니다." << endl;
-				user_hp -= 1; // 추가 기능 요구사항 1. 이동할 때마다 체력 1 감소
-				moved = true;
+				user_hp -= 1; // 추가 기능 요구사항 2. 이동 성공 시 체력 1 감소함
+				moved = true; // 추가 기능 요구사항 5. 이동 성공 표시함
 				displayMap(map, user_x, user_y);
 			}
 		}
@@ -120,30 +123,33 @@ int main() {
 			continue;
 		}
 
+		// 추가 기능 요구사항 5. 이동했을 때만 현재 칸 메시지 출력 및 HP 증감 처리함
+		// map 값을 바꾸지 않으므로 적과 포션은 사라지지 않음
 		if (moved) {
 			checkState(map, user_x, user_y);
 
 			if (map[user_y][user_x] == 2) {
-				user_hp -= 2;
+				user_hp -= 2; // 적을 만나면 HP 2 감소함
 				cout << "HP가 2 줄어듭니다." << endl;
 			}
 			else if (map[user_y][user_x] == 3) {
-				user_hp += 2;
+				user_hp += 2; // 포션을 만나면 HP 2 증가함
 				cout << "HP가 2 증가했습니다." << endl;
 			}
 		}
 
+		// 추가 기능 요구사항 4. HP가 0 이하면 실패 메시지 출력 후 게임 종료함
+		// 목적지 체크보다 먼저 확인해 도착과 동시에 HP가 0이 되면 실패 처리함
+		bool userAlive = checkUserHP(user_hp);
+		if (userAlive == false) {
+			cout << "HP가 0 이하가 되었습니다. 실패했습니다." << endl;
+			cout << "게임을 종료합니다." << endl;
+			break;
+		}
 		// 목적지에 도달했는지 체크
 		bool finish = checkGoal(map, user_x, user_y);
 		if (finish == true) {
 			cout << "목적지에 도착했습니다! 축하합니다!" << endl;
-			cout << "게임을 종료합니다." << endl;
-			break;
-		}
-		// 추가 기능 요구사항 1. 유저의 체력 체크
-		bool userAlive = checkUserHP(user_hp);
-		if (userAlive == false) {
-			cout << "HP가 0 이하가 되었습니다. 실패했습니다." << endl;
 			cout << "게임을 종료합니다." << endl;
 			break;
 		}
@@ -203,7 +209,8 @@ bool checkGoal(int map[][mapX], int user_x, int user_y) {
 	return false;
 }
 
-// 추가 기능 요구사항 1. 유저의 체력 체크하는 함수
+// 추가 기능 요구사항 4. 유저의 체력 체크하는 함수
+// HP가 0 이하면 false, 그 외에는 true 반환함
 bool checkUserHP(int user_hp) {
 	if (user_hp <= 0) {
 		return false;
@@ -211,12 +218,14 @@ bool checkUserHP(int user_hp) {
 	return true;
 }
 
-// 추가 기능 요구사항 1. 유저의 체력 출력하는 함수
+// 추가 기능 요구사항 3. 유저의 체력 출력하는 함수
+// 줄바꿈 없이 출력해 명령어 안내문과 같은 줄에 표시됨
 void displayUserHP(int user_hp) {
 	cout << "현재 HP : " << user_hp;
 }
 
-// 추가 기능 요구사항 4. 무기/갑옷, 포션, 적을 만났을 때 메시지 출력 함수
+// 추가 기능 요구사항 5. 무기/갑옷, 포션, 적을 만났을 때 메시지 출력 함수
+// 현재 칸의 map 값이 아이템(1), 적(2), 포션(3)일 때 해당 메시지 출력함
 void checkState(int map[][mapX], int user_x, int user_y) {
 	int posState = map[user_y][user_x];
 	switch (posState) {
