@@ -13,21 +13,23 @@ int main(){
 
     for (int i = 0; i < STUDENT; i++){
         cout << studentNames[i] <<"의 성적을 하나씩 입력하세요." << endl;
-        for (int j = 0; j < SUBJECT; j++)
+        for (int j = 0; j < SUBJECT; j++) {
             cout << subjectNames[j] << " : ";
             cin >> scores[i][j];
+        }
     }
 
-    for (int i = 0; i < STUDENT; i++)
+    for (int i = 0; i < STUDENT; i++) {
         cout << studentNames[i] << "의 평균 점수는 ";
         double sum = 0;
         double average = 0;
 
-        for (int j =0; j < SUBJECT; j++){
+        for (int j = 0; j < SUBJECT; j++){
             sum += scores[i][j];
         }
         average = sum / SUBJECT;
         cout << average << "입니다." << endl;
+    }
     
     return 0;
 }

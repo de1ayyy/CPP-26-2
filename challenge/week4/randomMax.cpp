@@ -3,13 +3,13 @@
 using namespace std;
 
 int main() {
-    int numCell = 10;
+    const int numCell = 10;
     int numList[numCell][numCell];
 
     // 2차원 배열에 난수 저장
     for (int i = 0; i < numCell; i++){
         for (int j = 0; j < numCell; j++){
-            int elem = rand(0,999) % 100 +1;
+            int elem = rand() % 100 + 1;
             numList[i][j] = elem;
             cout << i << "," << j << ": " << elem << " \n";
         }
